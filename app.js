@@ -111,6 +111,7 @@ born in the 1500's.
 let veryOldInventors = [];
 
 // Complete the exercise in the space below:
+
 veryOldInventors = inventors.filter((inventor) => {
 if (inventor.year >= 1500 && inventor.year <= 1599) return inventor
 });
@@ -148,10 +149,16 @@ let inventorNames = [];
 
 // Complete the exercise in the space below:
 
-inventorNames = inventors.map((inventor) => {
-return names = {first: inventor.first, last: inventor.last}
+inventorNames = inventors.map(inventor => 
+({
+  first: inventor.first,
+  last: inventor.last,
+}));
+/*
+inventorNames = inventors.map((names) => {
+return names = {first, last}
 });
-
+*/
 // Check your work:
 console.log('Exercise 2 my result: ', inventorNames);
 console.log('Exercise 2 correct result: ', [
@@ -187,7 +194,7 @@ let sortedByBirthYear = [];
 
 // Complete the exercise in the space below:
 
-sortedByBirthYear = inventors.sort((a, b) => a.year - b.year);
+sortedByBirthYear = [...inventors].sort((a, b) => a.year - b.year);
 
 // Check your work:
 console.log('Exercise 3 my result: ', sortedByBirthYear);
@@ -268,7 +275,7 @@ let firstLast = [];
 
 
 // Complete the exercise in the space below:
-
+/*
 people.map((peeps) => {
   
   firstLast.push(peeps.split(', '));
@@ -286,6 +293,12 @@ firstLast.map((first) => {
 });
 
 firstLast = firstLast.flat()
+*/
+
+firstLast = people.map(person => {
+  const [last, first] = person.split(', ');
+  return `${first} ${last}`;
+})
 
 // Check your work:
 console.log('Exercise 5 my result: ', firstLast);
@@ -355,7 +368,15 @@ let isAdultPresent = null;
 
 // Complete the exercise in the space below:
 
-isAdultPresent = devs.some((dev) => {
+const currentYear = new Date().getFullYear();
+
+
+isAdultPresent = devs.some((dev) => 
+  currentYear - dev.year >= 18);
+
+
+
+/*
   if (2026 - dev.year >= 18) {
     return true
   }
@@ -363,6 +384,7 @@ isAdultPresent = devs.some((dev) => {
     return false
   }
 });
+*/
 
 // Check your work:
 console.log('Exercise 6 my result: ', isAdultPresent);
@@ -392,7 +414,11 @@ let isEveryone19OrOlder = null;
 
 // Complete the exercise in the space below:
 
-isEveryone19OrOlder = devs.every((dev) => {
+isEveryone19OrOlder = devs.every(dev =>
+  currentYear - dev.year >= 19);
+
+
+/*
 if (2026 - dev.year >= 19) {
   return true
 }
@@ -400,6 +426,7 @@ else {
   return false
 }
 });
+*/
 
 // Check your work:
 console.log('Exercise 7 my result: ', isEveryone19OrOlder);
@@ -553,3 +580,4 @@ console.log('Level Up 2 correct result: ', {
   walk: 2,
   van: 2,
 });
+
